@@ -18,12 +18,12 @@ export class DatasetService {
   ];
   readonly audits: Audit[] = [
     { title: 'Electrical safety', detail: 'PAT test record and applicable CE marking checked for electrical items.', status: 'Verified', date: '12 Aug 2026', icon: 'ϟ' },
-    { title: 'Allergy-aware cleaning', detail: 'Cleaning agent and material notes logged for every applicable batch.', status: 'Verified', date: '11 Aug 2026', icon: '✳' },
+    { title: 'Allergy-aware cleaning', detail: 'Cleaning agent and material notes logged for every applicable batch.', status: 'Verified', date: '11 Aug 2026', icon: '✓' },
     { title: 'Textile fire safety', detail: 'Fire-safety labels and care tags checked on bedding and soft furnishings.', status: 'Verified', date: '10 Aug 2026', icon: '◇' }
   ];
   readonly kits: Kit[] = [
     { id: 'dinnerware', name: 'Dinnerware Kit', label: 'For the table', tone: 'stone', image: '/images/kitchenware-kit.jpeg', imageAlt: 'Dinnerware kit arranged on a kitchen table beside its delivery box', price: 20, summary: 'The everyday pieces for meals in your new space.', contents: ['Dinner plates and side plates', 'Cereal bowls', 'Mugs for tea and coffee', 'Drinking glasses', 'Cutlery set: knives, forks, spoons and teaspoons', 'Wooden chopping board and a tea towel'] },
-    { id: 'kitchenware', name: 'Cookware Kit', label: 'For the kitchen', tone: 'sage', image: '/images/cookware-kit.jpeg', imageAlt: 'Cookware kit with a lidded saucepan, a frying pan, a colander, and cooking utensils arranged around its delivery box on a kitchen counter', price: 35, summary: 'Everything in the dinnerware kit, plus what you need to cook.', contents: ['Everything in the Dinnerware Kit', 'A saucepan with lid and a frying pan', 'A colander', 'Ladle, spatula, slotted turner and serving spoon', 'Peeler, can opener and kitchen scissors'] },
+    { id: 'kitchenware', name: 'Kitchenware Kit', label: 'For the kitchen', tone: 'sage', image: '/images/cookware-kit.jpeg', imageAlt: 'Kitchenware kit with a lidded saucepan, a frying pan, a colander, and cooking utensils arranged around its delivery box on a kitchen counter', price: 15, summary: 'Everything in the dinnerware kit, plus what you need to cook.', contents: ['Everything in the Dinnerware Kit', 'A saucepan with lid and a frying pan', 'A colander', 'Ladle, spatula, slotted turner and serving spoon', 'Peeler, can opener and kitchen scissors'] },
     { id: 'complete', name: 'Complete Kitchen Kit', label: 'Everything included', tone: 'amber', image: '/images/complete-kit.jpeg', imageAlt: 'Complete kitchen kit with dinnerware, pots, pans, and utensils arranged on a kitchen table', price: 35, summary: 'The complete table and cooking set, bundled together.', contents: ['Dinnerware Kit contents', 'Kitchenware Kit contents', 'Everything needed to cook and serve'] }
   ];
   readonly listings: Listing[] = [
