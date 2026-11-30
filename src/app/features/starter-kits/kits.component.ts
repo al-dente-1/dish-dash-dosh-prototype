@@ -44,6 +44,9 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
     .kit-actions .button { justify-content: center; padding: 13px 14px; font-size: 11px; width: 100%; }
     .kit-cart-button { background: transparent; color: var(--green); border: 1px solid var(--green); }
     .kit-cart-button.in-cart { background: #e8f0e6; color: #3d7150; border-color: #b8cbb3; }
+    .kit-title-row p { height: 3em; overflow: hidden; }
+    .kit-includes { height: 225px; overflow-y: auto; }
+    .kits-section { padding-bottom: 24px; }
 
     .visual-caption {
       color: #fff;
@@ -69,21 +72,27 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
       background: var(--green);
       color: #fff;
     }
+
+    .kits-banner { padding: 0; background: #e8efe6; color: var(--green); }
+    .kits-banner h1 em { color: inherit; }
+    .kits-banner p { color: #5c7062; }
+    .kits-banner .page-banner-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .85fr); align-items: center; gap: 42px; }
+    .kits-banner-copy { padding: 76px 0 80px 50px; }
+    .kits-banner-image { display: block; width: 100%; max-width: 540px; height: auto; justify-self: end; align-self: stretch; object-fit: contain; }
+    @media (max-width: 760px) { .kits-banner .page-banner-row { grid-template-columns: 1fr; }.kits-banner-copy { padding: 60px 0; }.kits-banner-image { display: none; } }
   `],
   template: `
     <div class="page-banner kits-banner">
       <div class="container">
-        <div class="eyebrow light">STUDENT ESSENTIALS / PRE-LOVED, RELOVED</div>
         <div class="page-banner-row">
-          <div><h1>Good gear.<br><em>Fresh start.</em></h1><p>Three thoughtful ways to stock your first kitchen.</p></div>
-          <div class="banner-scribble">GOOD THINGS<br>GO ROUND <span>↗</span></div>
+          <div class="kits-banner-copy"><h1>Good gear.<br><em>Fresh start.</em></h1><p>Three thoughtful ways to stock your first kitchen.</p></div>
+          <img class="kits-banner-image" src="/images/Moving-bro.svg" alt="Student moving kitchen essentials">
         </div>
       </div>
     </div>
     <section class="kits-section container">
       <div class="section-heading kits-heading">
-        <div><div class="eyebrow">OUR THREE KITS</div><h2>Start with what<br><em>you need.</em></h2></div>
-        <p>Choose dinnerware, kitchenware, or the complete kit. Each is pre-loved, cleaned and checked, ready for its next home.</p>
+        <div><h2>Start with what<br><em>you need.</em></h2></div>
       </div>
       <div class="kits-grid">
         @for (kit of data.kits; track kit.id) {
@@ -121,9 +130,8 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
           <div class="kit-marketplace-copy"><span class="eyebrow">BEYOND THE KITS</span><h3>Explore the<br><em>marketplace.</em></h3><p>Find individual pre-loved pieces with their own stories, from useful room essentials to unexpected campus treasures.</p><span class="marketplace-cta">Shop marketplace <span aria-hidden="true">↗</span></span></div>
         </a>
       </div>
-      <p class="kits-note">Photos are illustrative. Exact items and quantities are confirmed before delivery.</p>
     </section>
-    <section class="promise-band"><div class="container promise-grid"><div><span>✳</span><strong>Cleaned and checked</strong><p>Ready for a confident fresh start.</p></div><div><span>⌂</span><strong>Delivered to your room</strong><p>There before your first move-in day.</p></div><div><span>◎</span><strong>A circular story</strong><p>See the difference your choice makes.</p></div></div></section>
+    <section class="promise-band"><div class="container promise-grid"><div><span>✓</span><strong>Cleaned and checked</strong><p>Ready for a confident fresh start.</p></div><div><span>⌂</span><strong>Delivered to your room</strong><p>There before your first move-in day.</p></div><div><span>◎</span><strong>A circular story</strong><p>See the difference your choice makes.</p></div></div></section>
   `
 })
 export class KitsComponent {

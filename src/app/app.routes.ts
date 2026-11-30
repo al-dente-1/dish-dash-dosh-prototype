@@ -8,6 +8,5 @@ export const routes: Routes = [
   { path: 'mobile-flow', loadComponent: () => import('./features/checkout/checkout.component').then(m => m.CheckoutComponent), data: { delivery: 'halls' }, title: "University Halls Checkout | DISH DASH DOSH" },
   { path: 'marketplace', loadComponent: () => import('./features/marketplace/marketplace.component').then(m => m.MarketplaceComponent), title: "Campus Surplus | DISH DASH DOSH" },
   { path: 'checkout', loadComponent: () => import('./features/checkout/checkout.component').then(m => m.CheckoutComponent), title: "Checkout | DISH DASH DOSH" },
-  { path: 'iterations', loadComponent: () => import('./features/iterations/iterations.component').then(m => m.IterationsComponent), title: "How We Evolved | DISH DASH DOSH" },
   { path: '**', redirectTo: '' }
 ];

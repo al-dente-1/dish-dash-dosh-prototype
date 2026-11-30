@@ -18,7 +18,7 @@ export class DatasetService {
   ];
   readonly audits: Audit[] = [
     { title: 'Electrical safety', detail: 'PAT test record and applicable CE marking checked for electrical items.', status: 'Verified', date: '12 Aug 2026', icon: 'ϟ' },
-    { title: 'Allergy-aware cleaning', detail: 'Cleaning agent and material notes logged for every applicable batch.', status: 'Verified', date: '11 Aug 2026', icon: '✳' },
+    { title: 'Allergy-aware cleaning', detail: 'Cleaning agent and material notes logged for every applicable batch.', status: 'Verified', date: '11 Aug 2026', icon: '✓' },
     { title: 'Textile fire safety', detail: 'Fire-safety labels and care tags checked on bedding and soft furnishings.', status: 'Verified', date: '10 Aug 2026', icon: '◇' }
   ];
   readonly kits: Kit[] = [

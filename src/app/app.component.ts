@@ -37,6 +37,7 @@ import { DatasetService } from './core/dataset.service';
     .cart-suggestion strong, .cart-suggestion small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cart-suggestion strong { font-size: 10px; } .cart-suggestion small { margin-top: 2px; color: #78877b; font-size: 9px; }
     .cart-suggestion button { border: 1px solid var(--green); border-radius: 3px; background: #fff; color: var(--green); padding: 5px 6px; font-size: 9px; font-weight: 800; }
+    .footer-end span { font-family: Manrope, sans-serif; font-style: normal; }
     @media (min-width: 1051px) { .cart-wrap { margin-right: -30px; } }
     @media (max-width: 1050px) {
       .cart-wrap { margin-left: auto; }
@@ -49,7 +50,7 @@ import { DatasetService } from './core/dataset.service';
         <div class="container nav-inner">
           <a routerLink="/" class="brand" aria-label="Dish Dash Dosh home">DISH <span class="brand-apostrophe">DASH</span> DOSH<span class="brand-dot">.</span></a>
           <nav class="desktop-nav" aria-label="Main navigation">
-            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">About us</a><a routerLink="/kits" routerLinkActive="active">Starter kits</a><a routerLink="/marketplace" routerLinkActive="active">Marketplace</a><a routerLink="/universities" routerLinkActive="active">For universities</a><a routerLink="/iterations" routerLinkActive="active">Our process</a>
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">About us</a><a routerLink="/kits" routerLinkActive="active">Starter kits</a><a routerLink="/marketplace" routerLinkActive="active">Marketplace</a><a routerLink="/universities" routerLinkActive="active">For universities</a>
           </nav>
           <div class="cart-wrap">
             <button class="cart-button" type="button" (click)="cartOpen.set(!cartOpen())" [attr.aria-expanded]="cartOpen()" [attr.aria-label]="'Cart, ' + cart.count() + ' item' + (cart.count() === 1 ? '' : 's')">
@@ -86,10 +87,10 @@ import { DatasetService } from './core/dataset.service';
           <a class="nav-cta" routerLink="/checkout" [queryParams]="{ delivery: 'halls' }">Delivery to halls <span aria-hidden="true">↗</span></a>
           <button class="menu-toggle" type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Toggle menu">{{ menuOpen() ? 'Close' : 'Menu' }} <span aria-hidden="true">☰</span></button>
         </div>
-        @if (menuOpen()) { <nav class="mobile-nav" aria-label="Mobile navigation" (click)="menuOpen.set(false)"><a routerLink="/">About us</a><a routerLink="/kits">Starter kits</a><a routerLink="/marketplace">Marketplace</a><a routerLink="/universities">For universities</a><a routerLink="/iterations">Our process</a><a routerLink="/checkout" [queryParams]="{ delivery: 'halls' }">Delivery to halls ↗</a></nav> }
+        @if (menuOpen()) { <nav class="mobile-nav" aria-label="Mobile navigation" (click)="menuOpen.set(false)"><a routerLink="/">About us</a><a routerLink="/kits">Starter kits</a><a routerLink="/marketplace">Marketplace</a><a routerLink="/universities">For universities</a><a routerLink="/checkout" [queryParams]="{ delivery: 'halls' }">Delivery to halls ↗</a></nav> }
       </header>
       <main (click)="cartOpen.set(false)"><router-outlet /></main>
-      <footer class="site-footer"><div class="container footer-inner"><div><a class="brand footer-brand" routerLink="/">DISH <span class="brand-apostrophe">DASH</span> DOSH<span class="brand-dot">.</span></a><p>Good things deserve another beginning.</p></div><div class="footer-links"><a routerLink="/">About us</a><a routerLink="/kits">Starter kits</a><a routerLink="/marketplace">Marketplace</a><a routerLink="/universities">University partnerships</a><a routerLink="/iterations">Our process</a></div><div class="footer-end"><span>Pass it on.</span><small>Concept demo · Illustrative data</small></div></div></footer>
+      <footer class="site-footer"><div class="container footer-inner"><div><a class="brand footer-brand" routerLink="/">DISH <span class="brand-apostrophe">DASH</span> DOSH<span class="brand-dot">.</span></a><p>Good things deserve another beginning.</p></div><div class="footer-links"><a routerLink="/">About us</a><a routerLink="/kits">Starter kits</a><a routerLink="/marketplace">Marketplace</a><a routerLink="/universities">University partnerships</a></div><div class="footer-end"><span>Pass it on.</span><small>Concept demo · Illustrative data</small></div></div></footer>
     </div>`
 })
 export class AppComponent {

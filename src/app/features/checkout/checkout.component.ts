@@ -13,28 +13,32 @@ interface PlacedOrder { lines: OrderLine[]; total: number; address: string; deli
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   styles: [`
-    .add-on-carousel { margin: 18px -2px 0; }
-    .add-on-heading { display:flex; justify-content:space-between; align-items:end; gap:12px; margin-bottom:9px; }
-    .add-on-heading strong { font-size:11px; color:var(--green); }
-    .add-on-heading span { font-size:9px; color:#78887d; }
-    .add-on-track { display:flex; gap:9px; overflow-x:auto; padding:1px 2px 8px; scroll-snap-type:x proximity; }
-    .add-on-card { flex:0 0 130px; scroll-snap-align:start; border:1px solid #dce4d9; background:#fff; text-align:left; padding:0; overflow:hidden; }
-    .add-on-card img { width:100%; height:68px; object-fit:cover; display:block; }
+    .flow-layout { grid-template-columns: 1fr; align-items: start; gap: 28px; }
+    .checkout-copy { max-width: 780px; }
+    .order-card { max-width: 780px; }
+    .checkout-copy h1 { font-size: clamp(3rem, 4.6vw, 4.8rem); margin: 0 0 15px; }
+    .checkout-copy > p { margin-bottom: 0; }
+    .add-on-carousel { margin: 24px -2px 0; padding: 17px; border: 1px solid #d8e2d6; border-radius: 6px; background: #edf3ea; }
+    .add-on-heading { display:flex; justify-content:space-between; align-items:end; gap:12px; margin-bottom:12px; }
+    .add-on-heading strong { font-size:13px; color:var(--green); }
+    .add-on-heading span { font-size:10px; color:#62776a; }
+    .add-on-track { display:flex; gap:11px; overflow-x:auto; padding:1px 2px 8px; scroll-snap-type:x proximity; }
+    .add-on-card { flex:0 0 160px; scroll-snap-align:start; border:1px solid #d3dfd0; background:#fff; text-align:left; padding:0; overflow:hidden; }
+    .add-on-card img { width:100%; height:88px; object-fit:cover; display:block; }
     .add-on-copy { padding:8px; } .add-on-copy strong { display:block; font-size:10px; color:var(--green); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .add-on-bottom { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:7px; } .add-on-bottom b { font-size:11px; }
     .add-on-bottom button { border:1px solid var(--green); border-radius:3px; background:#fff; color:var(--green); padding:4px 6px; font-size:8px; font-weight:800; } .add-on-bottom button.added { border-color:#aec5ae; color:#41704b; background:#edf4eb; }
     .delivery-options { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0 17px; } .delivery-option { border:1px solid #dbe3d8; background:#fff; color:var(--green); padding:11px 9px; text-align:left; } .delivery-option.selected { border-color:#ad8b51; background:#f9f3e6; } .delivery-option strong,.delivery-option small { display:block; } .delivery-option strong { font-size:11px; } .delivery-option small { margin-top:3px; color:#75857a; font-size:9px; line-height:1.35; }
+    .checkout-cart-lines.is-scrollable { max-height: 326px; overflow-y: auto; padding-right: 6px; scrollbar-gutter: stable; }
+    .checkout-cart-lines.is-scrollable { position: relative; }
+    .checkout-cart-lines.is-scrollable::before, .checkout-cart-lines.is-scrollable::after { content: ''; position: sticky; z-index: 1; display: block; height: 18px; pointer-events: none; }
+    .checkout-cart-lines.is-scrollable::before { top: 0; margin-bottom: -18px; background: linear-gradient(#fcfbf6, transparent); }
+    .checkout-cart-lines.is-scrollable::after { bottom: 0; margin-top: -18px; background: linear-gradient(transparent, #fcfbf6); }
+    @media (max-width: 760px) { .flow-layout { grid-template-columns: 1fr; } }
   `],
   template: `
     <section class="flow-page"><div class="container flow-layout">
-      <div class="flow-copy">
-        <div class="eyebrow">CART CHECKOUT / DELIVERY OPTIONS</div><h1>Good finds,<br><em>sent your way.</em></h1>
-        <p>Check out your basket and choose home delivery or delivery straight to your university halls.</p>
-        <div class="flow-feature"><span>01</span><div><strong>Review your cart</strong><small>Your kit and marketplace finds.</small></div></div>
-        <div class="flow-feature"><span>02</span><div><strong>Choose delivery</strong><small>Home address or university halls.</small></div></div>
-        <div class="flow-feature"><span>03</span><div><strong>Pay</strong><small>Review your order and pay.</small></div></div>
-        <div class="flow-disclaimer">Concept preview. Payment is simulated: nothing is charged and no order is placed.</div>
-      </div>
+      <div class="flow-copy checkout-copy"><h1>Check<br>out.</h1><p>Review your basket, then choose delivery.</p></div>
       <div class="order-card">
         @if (step() < 4 && cart.isEmpty()) {
           <div class="phone-content"><span class="phone-step">YOUR CART</span><h2>Your cart is empty.</h2><p>Add a starter kit or some marketplace finds to get started.</p>
@@ -46,15 +50,17 @@ interface PlacedOrder { lines: OrderLine[]; total: number; address: string; deli
           <form [formGroup]="form" (ngSubmit)="next()">
             @if (step() === 1) {
               <div class="phone-content"><span class="phone-step">STEP 01 / 03</span><h2>Your cart.</h2><p>Everything here is delivered together, wherever you choose.</p>
-                @for (kit of cart.kits(); track kit.id) {
-                  <div class="order-line"><img class="order-kit-thumb" [src]="kit.image" [alt]="kit.imageAlt"><div class="order-kit-info"><strong>{{ kit.name }}</strong><small>Starter kit</small><button type="button" class="order-remove" (click)="cart.removeKit(kit.id)">Remove</button></div><b>£{{ kit.price }}</b></div>
-                }
-                @for (item of cart.listings(); track item.id) {
-                  <div class="order-line">
-                    @if (item.image) { <img class="order-kit-thumb" [src]="item.image" [alt]="item.name"> } @else { <span class="order-thumb-emoji" [class]="'order-thumb-emoji ' + item.color" aria-hidden="true">{{ item.icon }}</span> }
-                    <div class="order-kit-info"><strong>{{ item.name }}</strong><small>Marketplace find</small><button type="button" class="order-remove" (click)="cart.removeListing(item.id)">Remove</button></div><b>£{{ item.price }}</b>
-                  </div>
-                }
+                <div class="checkout-cart-lines" [class.is-scrollable]="cart.count() > 4" tabindex="0" aria-label="Cart items">
+                  @for (kit of cart.kits(); track kit.id) {
+                    <div class="order-line"><img class="order-kit-thumb" [src]="kit.image" [alt]="kit.imageAlt"><div class="order-kit-info"><strong>{{ kit.name }}</strong><small>Starter kit</small><button type="button" class="order-remove" (click)="cart.removeKit(kit.id)">Remove</button></div><b>£{{ kit.price }}</b></div>
+                  }
+                  @for (item of cart.listings(); track item.id) {
+                    <div class="order-line">
+                      @if (item.image) { <img class="order-kit-thumb" [src]="item.image" [alt]="item.name"> } @else { <span class="order-thumb-emoji" [class]="'order-thumb-emoji ' + item.color" aria-hidden="true">{{ item.icon }}</span> }
+                      <div class="order-kit-info"><strong>{{ item.name }}</strong><small>Marketplace find</small><button type="button" class="order-remove" (click)="cart.removeListing(item.id)">Remove</button></div><b>£{{ item.price }}</b>
+                    </div>
+                  }
+                </div>
                 <div class="order-summary"><span class="order-total">Total <strong>£{{ cart.total() }}</strong></span></div>
                 <section class="add-on-carousel" aria-label="Marketplace add-on suggestions"><div class="add-on-heading"><strong>Complete your room</strong><span>Suggested marketplace finds</span></div><div class="add-on-track">@for (item of suggestedItems; track item.id) {<article class="add-on-card"><img [src]="item.image" [alt]="item.name" loading="lazy"><div class="add-on-copy"><strong>{{ item.name }}</strong><div class="add-on-bottom"><b>£{{ item.price }}</b><button type="button" [class.added]="cart.hasListing(item.id)" (click)="cart.toggleListing(item.id)">{{ cart.hasListing(item.id) ? 'Added ✓' : 'Add' }}</button></div></div></article>}</div></section>
               </div>
@@ -106,7 +112,7 @@ export class CheckoutComponent {
   private route = inject(ActivatedRoute);
   step = signal(1);
   submitted = signal(false);
-  deliveryMethod = signal<'home' | 'halls'>('home');
+  deliveryMethod = signal<'home' | 'halls'>('halls');
   placed = signal<PlacedOrder | null>(null);
   readonly suggestedItems = this.data.listings.filter(item => [1, 6, 13, 15].includes(item.id));
   readonly bathHalls = ['Brendon Court', 'Eastwood', 'Marlborough Court', 'Norwood House', 'Polden Court', 'Solsbury Court', 'The Quads', 'Westwood', 'Woodland Court'];
