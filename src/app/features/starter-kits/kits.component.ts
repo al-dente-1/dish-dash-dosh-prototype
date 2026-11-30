@@ -39,7 +39,8 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
       color: #fff;
     }
 
-    .kit-actions { display: grid; gap: 8px; margin-top: 14px; }
+    .kit-actions { display: grid; gap: 8px; margin-top: auto; }
+    .kit-bottom { margin-bottom: 14px; }
     .kit-actions .button { justify-content: center; padding: 13px 14px; font-size: 11px; width: 100%; }
     .kit-cart-button { background: transparent; color: var(--green); border: 1px solid var(--green); }
     .kit-cart-button.in-cart { background: #e8f0e6; color: #3d7150; border-color: #b8cbb3; }
@@ -105,13 +106,13 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
                 </button>
                 
               </div>
+              @if (impactOpen() === kit.id) {
+                <div class="impact-story"><strong>Every item gets another chapter.</strong><p>Collected on campus, cleaned and checked, then packed for a new student room. A scannable item history is planned for the live service.</p></div>
+              }
               <div class="kit-actions">
                 <button type="button" class="button button-dark" (click)="checkoutToHalls(kit.id)">Add &amp; deliver to halls ↗</button>
                 <button type="button" class="button kit-cart-button" [class.in-cart]="cart.hasKit(kit.id)" (click)="toggleCart(kit.id)" [attr.aria-pressed]="cart.hasKit(kit.id)">{{ cart.hasKit(kit.id) ? 'In cart ✓' : 'Add to cart, home delivery' }}</button>
               </div>
-              @if (impactOpen() === kit.id) {
-                <div class="impact-story"><strong>Every item gets another chapter.</strong><p>Collected on campus, cleaned and checked, then packed for a new student room. A scannable item history is planned for the live service.</p></div>
-              }
             </div>
           </article>
         }
