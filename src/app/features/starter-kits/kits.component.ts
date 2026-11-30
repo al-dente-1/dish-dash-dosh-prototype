@@ -46,7 +46,13 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
     .kit-cart-button.in-cart { background: #e8f0e6; color: #3d7150; border-color: #b8cbb3; }
     .kit-title-row p { height: 3em; overflow: hidden; }
     .kit-includes { height: 225px; overflow-y: auto; }
-    .kits-section { padding-bottom: 24px; }
+    .kits-section { padding-top: 12px; padding-bottom: 24px; }
+    .kit-price-compare { margin: 30px 0 8px; padding: 24px; border: 1px solid #dce2d9; border-radius: 6px; background: #eef3eb; }
+    .kit-price-compare h3 { margin: 0 0 18px; color: var(--green); font-size: 24px; }
+    .price-row { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(80px, 2fr) 45px; align-items: center; gap: 12px; margin: 11px 0; color: #4e6153; font-size: 12px; }
+    .price-row b { color: var(--green); text-align: right; }.price-bar { height: 10px; overflow: hidden; border-radius: 99px; background: #d5dfd2; }.price-bar span { display: block; height: 100%; border-radius: inherit; background: #92a88e; }.price-row.ours .price-bar span { background: var(--green); }.price-row.ours { font-weight: 800; color: var(--green); }
+    .kit-price-compare p { margin: 17px 0 0; color: #637467; font-size: 11px; line-height: 1.55; }.kit-price-compare small { display: block; margin-top: 9px; color: #77857b; font-size: 10px; }
+    @media (max-width: 600px) { .price-row { grid-template-columns: 1fr 1.3fr 40px; gap: 8px; } }
 
     .visual-caption {
       color: #fff;
@@ -91,9 +97,10 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
       </div>
     </div>
     <section class="kits-section container">
-      <div class="section-heading kits-heading">
+      <div id="starter-kits-heading" class="section-heading kits-heading">
         <div><h2>Start with what<br><em>you need.</em></h2></div>
       </div>
+      <section class="kit-price-compare" aria-labelledby="price-comparison-title"><h3 id="price-comparison-title">Everything you need, for less</h3><div class="price-row ours"><span>Dish Dash Dosh Complete Kitchen Kit</span><div class="price-bar"><span style="width:35.4%"></span></div><b>£35</b></div><div class="price-row"><span>UniKitOut Essential Kitchen Kit</span><div class="price-bar"><span style="width:100%"></span></div><b>£99+</b></div><p><strong>About 65% less than UniKitOut's Essential Kitchen Kit.</strong></p><small>Kit contents, quantities and product condition differ between providers. This does not imply Dish Dash Dosh is cheaper than every competitor.</small></section>
       <div class="kits-grid">
         @for (kit of data.kits; track kit.id) {
           <article class="kit-card">
@@ -125,7 +132,7 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
             </div>
           </article>
         }
-        <a class="kit-marketplace-card" routerLink="/marketplace" aria-label="Explore the campus marketplace">
+        <a class="kit-marketplace-card" routerLink="/marketplace" fragment="marketplace-heading" aria-label="Explore the campus marketplace">
           <div class="kit-marketplace-art"><img class="kit-photo" src="/images/marketplace.jpeg" alt="Pre-loved marketplace finds with price tags, including a kettle, books, a lava lamp and badminton rackets, on a kitchen table" loading="lazy"><span class="kit-tag">CAMPUS MARKETPLACE</span></div>
           <div class="kit-marketplace-copy"><span class="eyebrow">BEYOND THE KITS</span><h3>Explore the<br><em>marketplace.</em></h3><p>Find individual pre-loved pieces with their own stories, from useful room essentials to unexpected campus treasures.</p><span class="marketplace-cta">Shop marketplace <span aria-hidden="true">↗</span></span></div>
         </a>
