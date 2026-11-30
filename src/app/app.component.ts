@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { CartService } from './core/cart.service';
+import { DatasetService } from './core/dataset.service';
 
 @Component({
   selector: 'app-root', standalone: true, imports: [RouterLink, RouterLinkActive, RouterOutlet],
@@ -28,6 +29,14 @@ import { CartService } from './core/cart.service';
     .cart-checkout { display: flex; justify-content: space-between; margin-top: 14px; padding: 13px 14px; background: var(--green); color: #fff; font-size: 12px; font-weight: 800; border-radius: 3px; }
     .cart-empty { font-size: 13px; color: #65706b; margin: 0 0 12px; }
     .cart-browse { font-size: 12px; font-weight: 800; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+    .cart-suggestions { margin-top: 14px; border-top: 1px solid #e1e3da; padding-top: 12px; }
+    .cart-suggestions h3 { margin: 0 0 8px; font: 800 10px 'DM Sans',sans-serif; letter-spacing: .1em; color: #8a6d38; }
+    .cart-suggestion-list { display: grid; gap: 6px; }
+    .cart-suggestion { display: grid; grid-template-columns: 35px 1fr auto; align-items: center; gap: 8px; min-width: 0; }
+    .cart-suggestion img { width: 35px; height: 29px; object-fit: cover; border-radius: 3px; }
+    .cart-suggestion strong, .cart-suggestion small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cart-suggestion strong { font-size: 10px; } .cart-suggestion small { margin-top: 2px; color: #78877b; font-size: 9px; }
+    .cart-suggestion button { border: 1px solid var(--green); border-radius: 3px; background: #fff; color: var(--green); padding: 5px 6px; font-size: 9px; font-weight: 800; }
     @media (min-width: 1051px) { .cart-wrap { margin-right: -30px; } }
     @media (max-width: 1050px) {
       .cart-wrap { margin-left: auto; }
@@ -52,8 +61,8 @@ import { CartService } from './core/cart.service';
                 <h2>YOUR CART</h2>
                 @if (!cart.isEmpty()) {
                   <div class="cart-list">
-                    @if (cart.kit(); as kit) {
-                      <div class="cart-item"><img [src]="kit.image" [alt]="kit.imageAlt"><div><strong>{{ kit.name }}</strong><small>Starter kit</small><button class="cart-remove" type="button" (click)="cart.removeKit()">Remove</button></div><b>£{{ kit.price }}</b></div>
+                    @for (kit of cart.kits(); track kit.id) {
+                      <div class="cart-item"><img [src]="kit.image" [alt]="kit.imageAlt"><div><strong>{{ kit.name }}</strong><small>Starter kit</small><button class="cart-remove" type="button" (click)="cart.removeKit(kit.id)">Remove</button></div><b>£{{ kit.price }}</b></div>
                     }
                     @for (item of cart.listings(); track item.id) {
                       <div class="cart-item">
@@ -62,6 +71,9 @@ import { CartService } from './core/cart.service';
                       </div>
                     }
                   </div>
+                  @if (suggestions().length) {
+                    <section class="cart-suggestions" aria-label="Marketplace suggestions"><h3>ADD FROM MARKETPLACE</h3><div class="cart-suggestion-list">@for (item of suggestions(); track item.id) {<div class="cart-suggestion"><img [src]="item.image" [alt]="item.name"><span><strong>{{ item.name }}</strong><small>£{{ item.price }}</small></span><button type="button" (click)="cart.addListing(item.id)">Add</button></div>}</div></section>
+                  }
                   <div class="cart-total"><span>Total</span><strong>£{{ cart.total() }}</strong></div>
                   <a class="cart-checkout" routerLink="/checkout" (click)="cartOpen.set(false)">Checkout <span aria-hidden="true">↗</span></a>
                 } @else {
@@ -71,10 +83,10 @@ import { CartService } from './core/cart.service';
               </div>
             }
           </div>
-          <a class="nav-cta" routerLink="/mobile-flow">Pre-order to halls <span aria-hidden="true">↗</span></a>
+          <a class="nav-cta" routerLink="/checkout" [queryParams]="{ delivery: 'halls' }">Delivery to halls <span aria-hidden="true">↗</span></a>
           <button class="menu-toggle" type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Toggle menu">{{ menuOpen() ? 'Close' : 'Menu' }} <span aria-hidden="true">☰</span></button>
         </div>
-        @if (menuOpen()) { <nav class="mobile-nav" aria-label="Mobile navigation" (click)="menuOpen.set(false)"><a routerLink="/">About us</a><a routerLink="/kits">Starter kits</a><a routerLink="/marketplace">Marketplace</a><a routerLink="/universities">For universities</a><a routerLink="/iterations">Our process</a><a routerLink="/mobile-flow">Pre-order to halls ↗</a></nav> }
+        @if (menuOpen()) { <nav class="mobile-nav" aria-label="Mobile navigation" (click)="menuOpen.set(false)"><a routerLink="/">About us</a><a routerLink="/kits">Starter kits</a><a routerLink="/marketplace">Marketplace</a><a routerLink="/universities">For universities</a><a routerLink="/iterations">Our process</a><a routerLink="/checkout" [queryParams]="{ delivery: 'halls' }">Delivery to halls ↗</a></nav> }
       </header>
       <main (click)="cartOpen.set(false)"><router-outlet /></main>
       <footer class="site-footer"><div class="container footer-inner"><div><a class="brand footer-brand" routerLink="/">DISH <span class="brand-apostrophe">DASH</span> DOSH<span class="brand-dot">.</span></a><p>Good things deserve another beginning.</p></div><div class="footer-links"><a routerLink="/">About us</a><a routerLink="/kits">Starter kits</a><a routerLink="/marketplace">Marketplace</a><a routerLink="/universities">University partnerships</a><a routerLink="/iterations">Our process</a></div><div class="footer-end"><span>Pass it on.</span><small>Concept demo · Illustrative data</small></div></div></footer>
@@ -82,6 +94,8 @@ import { CartService } from './core/cart.service';
 })
 export class AppComponent {
   cart = inject(CartService);
+  private data = inject(DatasetService);
   menuOpen = signal(false);
   cartOpen = signal(false);
+  suggestions() { return this.data.listings.filter(item => [1, 6, 13, 15].includes(item.id) && !this.cart.hasListing(item.id)).slice(0, 3); }
 }

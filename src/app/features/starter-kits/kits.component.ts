@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../core/cart.service';
 import { DatasetService } from '../../core/dataset.service';
 import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
@@ -39,7 +39,8 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
       color: #fff;
     }
 
-    .kit-actions { display: grid; gap: 8px; margin-top: 14px; }
+    .kit-actions { display: grid; gap: 8px; margin-top: auto; }
+    .kit-bottom { margin-bottom: 14px; }
     .kit-actions .button { justify-content: center; padding: 13px 14px; font-size: 11px; width: 100%; }
     .kit-cart-button { background: transparent; color: var(--green); border: 1px solid var(--green); }
     .kit-cart-button.in-cart { background: #e8f0e6; color: #3d7150; border-color: #b8cbb3; }
@@ -74,15 +75,15 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
       <div class="container">
         <div class="eyebrow light">STUDENT ESSENTIALS / PRE-LOVED, RELOVED</div>
         <div class="page-banner-row">
-          <div><h1>Good gear.<br><em>Fresh start.</em></h1><p>Two thoughtful kits for the meals you'll make and share.</p></div>
+          <div><h1>Good gear.<br><em>Fresh start.</em></h1><p>Three thoughtful ways to stock your first kitchen.</p></div>
           <div class="banner-scribble">GOOD THINGS<br>GO ROUND <span>↗</span></div>
         </div>
       </div>
     </div>
     <section class="kits-section container">
       <div class="section-heading kits-heading">
-        <div><div class="eyebrow">OUR TWO KITS</div><h2>Start with what<br><em>you need.</em></h2></div>
-        <p>Pick the one that suits you. The cookware kit includes everything in the dinnerware kit, plus pots, pans and cooking tools. Each kit is pre-loved, cleaned and checked.</p>
+        <div><div class="eyebrow">OUR THREE KITS</div><h2>Start with what<br><em>you need.</em></h2></div>
+        <p>Choose dinnerware, kitchenware, or the complete kit. Each is pre-loved, cleaned and checked, ready for its next home.</p>
       </div>
       <div class="kits-grid">
         @for (kit of data.kits; track kit.id) {
@@ -105,13 +106,13 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
                 </button>
                 
               </div>
-              <div class="kit-actions">
-                <a class="button button-dark" routerLink="/mobile-flow" [queryParams]="{ kit: kit.id }">Pre-order to your halls ↗</a>
-                <button type="button" class="button kit-cart-button" [class.in-cart]="cart.kitId() === kit.id" (click)="toggleCart(kit.id)" [attr.aria-pressed]="cart.kitId() === kit.id">{{ cart.kitId() === kit.id ? 'In cart ✓' : 'Add to cart, home delivery' }}</button>
-              </div>
               @if (impactOpen() === kit.id) {
                 <div class="impact-story"><strong>Every item gets another chapter.</strong><p>Collected on campus, cleaned and checked, then packed for a new student room. A scannable item history is planned for the live service.</p></div>
               }
+              <div class="kit-actions">
+                <button type="button" class="button button-dark" (click)="checkoutToHalls(kit.id)">Add &amp; deliver to halls ↗</button>
+                <button type="button" class="button kit-cart-button" [class.in-cart]="cart.hasKit(kit.id)" (click)="toggleCart(kit.id)" [attr.aria-pressed]="cart.hasKit(kit.id)">{{ cart.hasKit(kit.id) ? 'In cart ✓' : 'Add to cart, home delivery' }}</button>
+              </div>
             </div>
           </article>
         }
@@ -128,8 +129,10 @@ import { ImpactBadgeComponent } from '../../shared/impact-badge.component';
 export class KitsComponent {
   data = inject(DatasetService);
   cart = inject(CartService);
+  private router = inject(Router);
   impactOpen = signal<string | null>(null);
   toggleCart(id: string): void {
-    if (this.cart.kitId() === id) this.cart.removeKit(); else this.cart.setKit(id);
+    if (this.cart.hasKit(id)) this.cart.removeKit(id); else this.cart.addKit(id);
   }
+  checkoutToHalls(id: string): void { this.cart.addKit(id); this.router.navigate(['/checkout'], { queryParams: { delivery: 'halls' } }); }
 }

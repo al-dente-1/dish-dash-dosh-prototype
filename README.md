@@ -13,4 +13,4 @@ npm start
 
 Build with `npm run build`. The output is in `dist/`.
 
-The catalogue contains a Dinnerware Kit and a Cookware Kit. Prices and exact contents are intentionally omitted until confirmed. Figures, listings, audit records, and checkout interactions are illustrative mock data from `DatasetService`. No payment, order, or university system is connected. The circular impact mark is an interactive preview of a planned QR history, not a scannable code.
+The catalogue contains a £20 Dinnerware Kit, a £15 Kitchenware Kit, and a £35 Complete Kitchen Kit. Figures, listings, audit records, and checkout interactions are illustrative mock data from `DatasetService`. No payment, order, or university system is connected. The circular impact mark is an interactive preview of a planned QR history, not a scannable code.

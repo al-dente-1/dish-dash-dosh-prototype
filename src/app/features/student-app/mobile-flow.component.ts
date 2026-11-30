@@ -15,7 +15,7 @@ interface PlacedPreorder { kitName: string; price: number; delivery: string; add
       <div class="flow-copy">
         <div class="eyebrow">PRE-ORDER TO YOUR HALLS</div><h1>Settle in<br><em>before you arrive.</em></h1>
         <p>Pre-order your starter kit and we'll have it waiting in your university room on move-in day. Three small steps to a smoother first day.</p>
-        <div class="flow-feature"><span>01</span><div><strong>Pick your kit</strong><small>Dinnerware or cookware, whichever suits you.</small></div></div>
+        <div class="flow-feature"><span>01</span><div><strong>Pick your kit</strong><small>Dinnerware, kitchenware, or the complete option.</small></div></div>
         <div class="flow-feature"><span>02</span><div><strong>Tell us your room</strong><small>Your halls and room number for drop-off.</small></div></div>
         <div class="flow-feature"><span>03</span><div><strong>Check out</strong><small>Review your pre-order and pay.</small></div></div>
         <p class="order-switch">Want it sent to your home instead? <a routerLink="/kits">Add a kit to your cart</a></p>
@@ -25,7 +25,7 @@ interface PlacedPreorder { kitName: string; price: number; delivery: string; add
         <div class="phone-progress"><span [class.current]="step() === 1" [class.done]="step() > 1"></span><span [class.current]="step() === 2" [class.done]="step() > 2"></span><span [class.current]="step() === 3" [class.done]="step() > 3"></span></div>
         <form [formGroup]="form" (ngSubmit)="next()">
           @if (step() === 1) {
-            <div class="phone-content"><span class="phone-step">STEP 01 / 03</span><h2>Make it yours.</h2><p>Pick one kit. The cookware kit includes everything in the dinnerware kit.</p>
+            <div class="phone-content"><span class="phone-step">STEP 01 / 03</span><h2>Make it yours.</h2><p>Pick dinnerware, kitchenware, or the complete kit for everything together.</p>
               <div class="phone-kit-list" role="radiogroup" aria-label="Choose a kit">@for (kit of data.kits; track kit.id) {
                 <label class="phone-kit" [class.chosen]="kitId() === kit.id">
                   <input type="radio" name="kit" [checked]="kitId() === kit.id" (change)="kitId.set(kit.id)">
